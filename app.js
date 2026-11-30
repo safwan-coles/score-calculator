@@ -199,6 +199,7 @@ function render() {
   $("champion-title").textContent = champion ? `${champion.name} wins!` : "";
   $("game-status").textContent = champion ? "GAME COMPLETE" : `${active.length} PLAYERS STILL IN`;
   $("round-panel").hidden = Boolean(champion);
+  $("enter-scores-link").hidden = Boolean(champion);
   renderStandings(totals, champion);
   renderRound(active);
   renderHistory();

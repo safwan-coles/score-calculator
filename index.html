@@ -44,6 +44,11 @@
 
       <div id="game" hidden>
         <div class="game-toolbar"><span class="live-label"><span></span> <span id="game-status">GAME IN PROGRESS</span></span><button id="new-game" type="button" class="text-button">New game</button></div>
+        <nav class="game-nav" aria-label="Game sections">
+          <a id="enter-scores-link" href="#round-panel">Enter scores</a>
+          <a href="#standings-panel">Scorecard</a>
+          <a href="#history-panel">Round history</a>
+        </nav>
         <section id="champion" class="champion panel" aria-labelledby="champion-title" hidden>
           <p class="eyebrow">LAST ONE STANDING</p>
           <span class="trophy" aria-hidden="true">♛</span>
@@ -51,13 +56,13 @@
           <p>The table has a champion. Time for bragging rights.</p>
         </section>
         <div class="game-layout">
-          <section class="panel standings-panel" aria-labelledby="standings-title">
+          <section id="standings-panel" class="panel standings-panel" aria-labelledby="standings-title" tabindex="-1">
             <div class="section-heading"><h2 id="standings-title">The scorecard</h2><span class="pill">OUT AT 251</span></div>
             <p class="muted">Keep it low. Stay in the game.</p>
             <ol id="standings" class="standings"></ol>
             <div class="score-legend"><span class="legend-dot"></span> Points collected · lower is better</div>
           </section>
-          <section id="round-panel" class="panel round-panel" aria-labelledby="round-title">
+          <section id="round-panel" class="panel round-panel" aria-labelledby="round-title" tabindex="-1">
             <div class="section-heading"><div><p class="eyebrow">DEAL. PLAY. REPEAT.</p><h2 id="round-title">Round 1</h2></div><span class="round-icon" aria-hidden="true">♦</span></div>
             <p class="muted">Pick the winner, then enter everyone else's points.</p>
             <form id="round-form">
@@ -68,7 +73,7 @@
             <p class="round-hint">Winner gets 0. Everyone else gets 1–80.</p>
           </section>
         </div>
-        <section id="history-panel" class="panel history-panel" aria-labelledby="history-title">
+        <section id="history-panel" class="panel history-panel" aria-labelledby="history-title" tabindex="-1">
           <div class="section-heading"><div><p class="eyebrow">EVERY ROUND TELLS A STORY</p><h2 id="history-title">Round history</h2></div><button id="undo-round" class="text-button" type="button" disabled>Undo last round</button></div>
           <p id="history-empty" class="muted">The story starts with your first round.</p>
           <div id="history-scroll" class="table-scroll" role="region" aria-label="Round history scores" tabindex="0" hidden><table id="history-table"></table></div>

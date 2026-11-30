@@ -65,6 +65,11 @@ input::placeholder { color: #91978f; }
 .error:empty { display: none; }
 .notice { background: #fff0d6; padding: 14px; border-radius: 10px; font-size: 13px; }
 .game-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.game-nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; padding: 8px 0; margin-bottom: 16px; background: var(--paper); }
+.game-nav a { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 8px 6px; border: 1px solid #dfe3d9; border-radius: 10px; background: #fffefa; color: var(--green); font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
+.game-nav a:hover { background: #edf1e9; }
+#round-panel, #standings-panel, #history-panel { scroll-margin-top: 88px; height: 100%; }
+#score-inputs input { scroll-margin-top: 88px; }
 .live-label { font-size: 10px; font-weight: 700; letter-spacing: 1.3px; display: flex; align-items: center; gap: 8px; }
 .live-label > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: #679467; }
 .text-button { padding: 8px 0 8px 12px; border: 0; background: transparent; color: var(--green); text-decoration: underline; text-underline-offset: 4px; font-size: 12px; font-weight: 600; }
