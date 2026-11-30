@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174d3c">
+    <meta name="description" content="A simple family rummy scorecard. Track rounds, keep scores, and find your last player standing.">
+    <title>Roundtable — Family Rummy</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Roundtable home"><span class="brand-mark" aria-hidden="true">♣</span> roundtable<span class="brand-dot">.</span></a>
+        <span class="edition">THE FAMILY RUMMY SCORECARD</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">GOOD COMPANY. A LITTLE COMPETITION.</p>
+        <h1>One more round<span>.</span></h1>
+        <p>Less counting. More playing. We'll keep the score.</p>
+      </section>
+
+      <p id="storage-notice" class="notice" role="status" hidden></p>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+
+      <section id="setup" class="panel setup-panel" aria-labelledby="setup-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">FIRST, GATHER YOUR PEOPLE</p><h2 id="setup-title">Who's at the table?</h2></div>
+          <span class="card-symbol" aria-hidden="true">♠</span>
+        </div>
+        <p class="muted">Add at least two players to get the cards rolling.</p>
+        <form id="player-form" class="add-player">
+          <label for="player-name" class="sr-only">Player name</label>
+          <input id="player-name" name="name" placeholder="Enter a player's name" maxlength="30" autocomplete="off" required>
+          <button type="submit" class="button secondary">+ Add player</button>
+        </form>
+        <p id="setup-error" class="error" role="alert"></p>
+        <ul id="player-list" class="player-list" aria-label="Players at the table"></ul>
+        <div id="empty-table" class="empty-state"><span aria-hidden="true">♡</span><p>A place for everyone.<br><small>Your players will appear here.</small></p></div>
+        <button id="start-game" class="button primary wide" type="button" disabled>Let's play <span aria-hidden="true">→</span></button>
+      </section>
+
+      <div id="game" hidden>
+        <div class="game-toolbar"><span class="live-label"><span></span> <span id="game-status">GAME IN PROGRESS</span></span><button id="new-game" type="button" class="text-button">New game</button></div>
+        <section id="champion" class="champion panel" aria-labelledby="champion-title" hidden>
+          <p class="eyebrow">LAST ONE STANDING</p>
+          <span class="trophy" aria-hidden="true">♛</span>
+          <h2 id="champion-title"></h2>
+          <p>The table has a champion. Time for bragging rights.</p>
+        </section>
+        <div class="game-layout">
+          <section class="panel standings-panel" aria-labelledby="standings-title">
+            <div class="section-heading"><h2 id="standings-title">The scorecard</h2><span class="pill">OUT AT 251</span></div>
+            <p class="muted">Keep it low. Stay in the game.</p>
+            <ol id="standings" class="standings"></ol>
+            <div class="score-legend"><span class="legend-dot"></span> Points collected · lower is better</div>
+          </section>
+          <section id="round-panel" class="panel round-panel" aria-labelledby="round-title">
+            <div class="section-heading"><div><p class="eyebrow">DEAL. PLAY. REPEAT.</p><h2 id="round-title">Round 1</h2></div><span class="round-icon" aria-hidden="true">♦</span></div>
+            <p class="muted">Pick the winner, then enter everyone else's points.</p>
+            <form id="round-form">
+              <fieldset><legend class="sr-only">Round scores and winner</legend><div class="entry-heading"><span>PLAYER</span><span>WINNER</span><span>POINTS</span></div><div id="score-inputs"></div></fieldset>
+              <p id="round-error" class="error" role="alert"></p>
+              <button type="submit" class="button primary wide">Save round <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="round-hint">Winner gets 0. Everyone else gets 1–80.</p>
+          </section>
+        </div>
+        <section id="history-panel" class="panel history-panel" aria-labelledby="history-title">
+          <div class="section-heading"><div><p class="eyebrow">EVERY ROUND TELLS A STORY</p><h2 id="history-title">Round history</h2></div><button id="undo-round" class="text-button" type="button" disabled>Undo last round</button></div>
+          <p id="history-empty" class="muted">The story starts with your first round.</p>
+          <div id="history-scroll" class="table-scroll" role="region" aria-label="Round history scores" tabindex="0" hidden><table id="history-table"></table></div>
+        </section>
+      </div>
+
+      <aside class="rules" aria-label="Game rules"><span aria-hidden="true">♣</span><p><strong>A quick refresher</strong><br>One winner per round scores 0. Other players score 1–80. Totals of 251 or more are out. Last player standing wins.</p></aside>
+      <footer>Made for the people around your table.</footer>
+    </main>
+  </body>
+</html>
